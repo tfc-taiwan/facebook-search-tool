@@ -18,7 +18,7 @@
 <main>
   <header class="hero"><div><div class="eyebrow">Fact-checking desk tool</div><h1>Facebook 貼文搜尋</h1><p>用日期、關鍵字、地點或帳號整理搜尋條件，快速開啟 Facebook 搜尋。適合查核工作中的公開貼文檢索。</p></div><span class="badge">舊版流程原型</span></header>
   <section class="card" aria-labelledby="getid-title"><div class="section-head"><span class="step">2</span><div><h2 id="getid-title">Get ID｜取得帳號 ID</h2><p>貼上個人檔案、粉絲專頁或社團網址，先開啟 Facebook 頁面確認 ID。</p></div></div><form id="idForm" class="form-row"><input id="profileUrl" class="field" type="url" placeholder="https://www.facebook.com/username" aria-label="Facebook網址"><input id="uid" class="field" placeholder="uid" aria-label="Facebook ID"><button class="btn" type="submit">Find</button></form><p class="hint">若連結含有 <code>profile.php?id=...</code>，會自動擷取數字 ID；一般網址請在 Facebook 頁面或頁面資訊中確認 ID。</p><div id="idResult" class="result" role="status"></div></section>
-  <section class="card" aria-labelledby="search-title"><div class="section-head"><span class="step">3</span><div><h2 id="search-title">Search｜搜尋貼文</h2><p>日期搜尋預設用 Google 查找 Facebook 公開內容。也可選擇 Facebook 一般搜尋。</p></div></div>
+  <section class="card" aria-labelledby="search-title"><div class="section-head"><span class="step">3</span><div><h2 id="search-title">Search｜搜尋貼文</h2><p>Facebook 日期搜尋為實驗功能，請先登入，並核對結果的發文時間。Google 可作為備援。</p></div></div>
     <div class="search-layout">
       <form class="search-block" data-kind="day"><h3>Specific day｜指定日期</h3><div class="inputs"><label>Posts about</label><input class="field keyword" placeholder="keyword" required><label>on</label><input class="field" name="date" type="date" required><button class="btn small">Search</button></div></form>
       <form class="search-block" data-kind="month"><h3>Specific month｜指定月份</h3><div class="inputs"><label>Posts about</label><input class="field keyword" placeholder="keyword" required><label>on</label><input class="field" name="month" type="month" required><button class="btn small">Search</button></div></form>
@@ -45,7 +45,7 @@
     btn.textContent=dateMode?'Google 搜尋 FB':'Facebook 一般搜尋';
     if(dateMode){
       const alt=btn.cloneNode(true);
-      alt.textContent='Facebook（僅關鍵字）';
+      alt.textContent='Facebook 日期搜尋（實驗）';
       alt.value='fb';
       alt.style.background='#465570';
       btn.after(alt)
@@ -66,13 +66,19 @@
       end=shift(data.get('date')||data.get('until'),1)
     }
     if(!kw&&k!=='account')return alert('請輸入關鍵字');
-    const fb=kw?linkFor(kw):'https://www.facebook.com/'+encodeURIComponent(data.get('accountUid').trim());
+    let fb=kw?linkFor(kw):'https://www.facebook.com/'+encodeURIComponent(data.get('accountUid').trim());
+    if(start){
+      const last=shift(end,-1),[sy,sm]=start.split('-'),[ey,em]=last.split('-');
+      const args={start_year:sy,start_month:sy+'-'+Number(sm),end_year:ey,end_month:ey+'-'+Number(em),start_day:start,end_day:last};
+      const filters={'rp_creation_time:0':JSON.stringify({name:'creation_time',args:JSON.stringify(args)})};
+      fb='https://www.facebook.com/search/posts?q='+encodeURIComponent(kw)+'&filters='+encodeURIComponent(btoa(JSON.stringify(filters)));
+    }
     const google='https://www.google.com/search?q='+encodeURIComponent('site:facebook.com '+kw+(start?' after:'+shift(start,-1)+' before:'+end:''));
     let box=f.querySelector('.result');
     if(!box){box=document.createElement('div');box.className='result show';f.append(box)}
-    box.textContent=notes[0]+'。若出現 Not Found，可改用下方連結。';
+    box.textContent=notes[0]+'。Facebook 連結已帶入日期參數，但可能忽略篩選，請核對發文日。Google 使用其判定的網頁日期。';
     box.append(document.createElement('br'));
-    for(const [url,label] of [[google,'Google 搜尋 FB'+(start?'（含日期）':'')],[fb,kw?'Facebook 一般搜尋（僅關鍵字）':'開啟帳號']]){
+    for(const [url,label] of [[google,'Google 搜尋 FB'+(start?'（含日期）':'')],[fb,start?'Facebook 日期搜尋（實驗）':kw?'Facebook 一般搜尋（僅關鍵字）':'開啟帳號']]){
       if(!kw&&url===google)continue;
       const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noreferrer';a.textContent=label;box.append(a)
     }
