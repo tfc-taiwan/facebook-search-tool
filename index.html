@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用關鍵字、日期、地點與 Facebook 帳號快速組合公開貼文搜尋。">
+  <title>Facebook 貼文搜尋｜查核工作者工具</title>
+  <style>
+    :root{--ink:#202633;--muted:#687386;--line:#dfe4ec;--wash:#f4f6fa;--blue:#4741cb;--blue2:#352fb5;--lav:#eeedff;--white:#fff;--gold:#fff8df;--goldline:#f0dfa4;--green:#22764f;--shadow:0 16px 40px #23334d0b}
+    *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#f8f9fc 0,#f2f4f8 100%);color:var(--ink);font:16px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    main{max-width:940px;margin:0 auto;padding:36px 22px 64px}.hero{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin:0 2px 24px}.eyebrow{font-size:12px;font-weight:700;letter-spacing:.11em;color:var(--blue);text-transform:uppercase}.hero h1{font-size:clamp(25px,4vw,34px);letter-spacing:-.035em;line-height:1.2;margin:7px 0 8px}.hero p{margin:0;color:var(--muted);max-width:650px}.badge{white-space:nowrap;border:1px solid #dcdafc;background:#f3f2ff;color:#3932b6;padding:8px 12px;border-radius:99px;font-size:13px;font-weight:650}
+    .card{background:var(--white);border:1px solid #e7eaf0;border-radius:17px;box-shadow:var(--shadow);padding:25px 28px;margin:18px 0}.section-head{display:flex;align-items:flex-start;gap:13px;margin-bottom:18px}.step{width:29px;height:29px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--lav);color:#4842c4;font-size:13px;font-weight:750}.section-head h2{font-size:18px;line-height:1.3;margin:1px 0 4px}.section-head p{margin:0;color:var(--muted);font-size:14px}.form-row{display:flex;flex-wrap:wrap;}#profileUrl{flex:1;min-width:190px}#uid{width:160px}.form-row{gap:9px;margin-left:42px}.form-row input{min-width:0}.field,select{height:43px;border:1px solid #cfd5df;border-radius:8px;padding:0 12px;color:var(--ink);font:inherit;background:#fff;outline:none}.field::placeholder{color:#97a0ae}.field:focus,select:focus{border-color:#7771e5;box-shadow:0 0 0 3px #4d47cf1b}.btn{border:0;border-radius:8px;height:43px;padding:0 17px;background:var(--blue);color:white;font:700 14px inherit;cursor:pointer;transition:.15s}.btn:hover{background:var(--blue2);transform:translateY(-1px)}.btn.small{height:38px;padding:0 15px}.hint{margin:9px 0 0 42px;color:var(--muted);font-size:13px}.hint code{background:#f0f2f7;padding:2px 5px;border-radius:4px;color:#515b6b}
+    .search-layout{margin-left:42px;border-left:1px solid #edf0f4;padding-left:17px}.search-block{padding:0 0 17px;margin-bottom:14px;border-bottom:1px solid #f0f2f5}.search-block:last-child{border:0;margin:0;padding-bottom:0}.search-block h3{font-size:15px;margin:0 0 9px}.inputs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.inputs label{font-size:13px;color:#596374;white-space:nowrap}.inputs .field{width:170px;height:39px;font-size:14px}.inputs .wide{width:190px}.inputs select{height:39px;font-size:14px;padding:0 28px 0 11px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#727b89 50%),linear-gradient(135deg,#727b89 50%,transparent 50%);background-position:calc(100% - 14px) 16px,calc(100% - 9px) 16px;background-size:5px 5px;background-repeat:no-repeat}.example{margin:7px 0 0;color:#758095;font-size:12px}.example a{color:#4c46c8;text-decoration:underline}.notice{background:var(--gold);border:1px solid var(--goldline);border-radius:10px;padding:12px 14px;color:#765a20;font-size:13px;margin-top:17px}.notice strong{color:#614814}.result{display:none;margin:18px 0 0 42px;border-radius:10px;padding:13px 15px;background:#eff8f3;border:1px solid #d5ecdf;color:#285b40;font-size:14px}.result.show{display:block}.result a{display:inline-block;margin:7px 10px 0 0;color:#254bb4;font-weight:700;overflow-wrap:anywhere}.foot{margin:19px 4px 0;color:#7b8492;font-size:12px;text-align:center}
+    @media(max-width:640px){main{padding:24px 14px 44px}.hero{display:block}.badge{display:inline-block;margin-top:13px}.card{padding:19px 16px}.form-row,.hint,.search-layout,.result{margin-left:0}.search-layout{padding-left:12px}.inputs{align-items:stretch}.inputs label{align-self:center}.inputs .field,.inputs .wide{flex:1;min-width:125px;width:auto}.inputs .btn{width:100%}.section-head{gap:10px}.notice{font-size:13px}}
+  </style>
+</head>
+<body>
+<main>
+  <header class="hero"><div><div class="eyebrow">Fact-checking desk tool</div><h1>Facebook 貼文搜尋</h1><p>用日期、關鍵字、地點或帳號整理搜尋條件，快速開啟 Facebook 搜尋。適合查核工作中的公開貼文檢索。</p></div><span class="badge">舊版流程原型</span></header>
+  <section class="card" aria-labelledby="getid-title"><div class="section-head"><span class="step">2</span><div><h2 id="getid-title">Get ID｜取得帳號 ID</h2><p>貼上個人檔案、粉絲專頁或社團網址，先開啟 Facebook 頁面確認 ID。</p></div></div><form id="idForm" class="form-row"><input id="profileUrl" class="field" type="url" placeholder="https://www.facebook.com/username" aria-label="Facebook網址"><input id="uid" class="field" placeholder="uid" aria-label="Facebook ID"><button class="btn" type="submit">Find</button></form><p class="hint">若連結含有 <code>profile.php?id=...</code>，會自動擷取數字 ID；一般網址請在 Facebook 頁面或頁面資訊中確認 ID。</p><div id="idResult" class="result" role="status"></div></section>
+  <section class="card" aria-labelledby="search-title"><div class="section-head"><span class="step">3</span><div><h2 id="search-title">Search｜搜尋貼文</h2><p>日期搜尋預設用 Google 查找 Facebook 公開內容。也可選擇 Facebook 一般搜尋。</p></div></div>
+    <div class="search-layout">
+      <form class="search-block" data-kind="day"><h3>Specific day｜指定日期</h3><div class="inputs"><label>Posts about</label><input class="field keyword" placeholder="keyword" required><label>on</label><input class="field" name="date" type="date" required><button class="btn small">Search</button></div></form>
+      <form class="search-block" data-kind="month"><h3>Specific month｜指定月份</h3><div class="inputs"><label>Posts about</label><input class="field keyword" placeholder="keyword" required><label>on</label><input class="field" name="month" type="month" required><button class="btn small">Search</button></div></form>
+      <form class="search-block" data-kind="year"><h3>Specific year｜指定年份</h3><div class="inputs"><label>Posts about</label><input class="field keyword" placeholder="keyword" required><label>on</label><input class="field" name="year" type="number" min="2004" max="2100" placeholder="2010" required><button class="btn small">Search</button></div><p class="example">例如：搜尋某年提及特定關鍵字的公開貼文。</p></form>
+      <form class="search-block" data-kind="range"><h3>Timerange｜日期區間</h3><div class="inputs"><label>Posts about</label><input class="field keyword" placeholder="keyword" required><label>from</label><input class="field" name="from" type="date" required><label>until</label><input class="field" name="until" type="date" required><button class="btn small">Search</button></div></form>
+      <form class="search-block" data-kind="location"><h3>Location｜地點</h3><div class="inputs"><label>Posts about</label><input class="field keyword" placeholder="keyword" required><label>from the location (UID)</label><input class="field wide" name="location" placeholder="地點 ID" required><button class="btn small">Search</button></div><p class="example">輸入 Facebook 地點 ID；是否套用地點條件，取決於 Facebook 當前搜尋功能。</p></form>
+      <form class="search-block" data-kind="account"><h3>Posts directly from / associated with｜指定帳號</h3><p class="example" style="margin:0 0 8px">可選擇搜尋某帳號發佈的貼文，或與該帳號相關的貼文。</p><div class="inputs"><select name="relation" aria-label="搜尋關係"><option value="from">Posts from</option><option value="associated">Associated with</option></select><input class="field" name="accountUid" placeholder="uid" required><label>about</label><input class="field keyword" placeholder="keyword（可留空）"><button class="btn small">Search</button></div></form>
+      <div class="notice">Google 只涵蓋已收錄的公開頁面，判定的日期可能與發文日不同，請核對原帖。Facebook 一般搜尋只帶入關鍵字，地點與帳號 ID 供手動核對。</div>
+    </div><div id="searchResult" class="result" role="status"></div>
+  </section>
+  <p class="foot">為查核工作者設計的搜尋捷徑 · 請依 Facebook 帳號的可見權限檢視公開內容</p>
+</main>
+<script>
+  const base='https://www.facebook.com/search/top/?q=';
+  function linkFor(q){return base+encodeURIComponent(q.trim())}
+  function shift(day,n){
+    const d=new Date(day+'T00:00:00Z');
+    d.setUTCDate(d.getUTCDate()+n);
+    return d.toISOString().slice(0,10)
+  }
+  for(const f of document.querySelectorAll('.search-block')){
+    const dateMode=['month','year','day','range'].includes(f.dataset.kind);
+    const btn=f.querySelector('button');
+    btn.textContent=dateMode?'Google 搜尋 FB':'Facebook 一般搜尋';
+    if(dateMode){
+      const alt=btn.cloneNode(true);
+      alt.textContent='Facebook（僅關鍵字）';
+      alt.value='fb';
+      alt.style.background='#465570';
+      btn.after(alt)
+    }
+  }
+  function showSearch(kw,notes,f,mode){
+    const data=new FormData(f),k=f.dataset.kind;
+    let start,end;
+    if(k==='month'||k==='year'){
+      const m=k==='month'?data.get('month'):data.get('year')+'-01';
+      if(!/^[0-9]{4}-(0[1-9]|1[012])$/.test(m))return alert('請輸入有效的年月，例如 2026-11');
+      start=m+'-01';
+      const [y,n]=m.split('-').map(Number);
+      end=new Date(Date.UTC(y,k==='month'?n:12,1)).toISOString().slice(0,10)
+    }
+    if(k==='day'||k==='range'){
+      start=data.get('date')||data.get('from');
+      end=shift(data.get('date')||data.get('until'),1)
+    }
+    if(!kw&&k!=='account')return alert('請輸入關鍵字');
+    const fb=kw?linkFor(kw):'https://www.facebook.com/'+encodeURIComponent(data.get('accountUid').trim());
+    const google='https://www.google.com/search?q='+encodeURIComponent('site:facebook.com '+kw+(start?' after:'+shift(start,-1)+' before:'+end:''));
+    let box=f.querySelector('.result');
+    if(!box){box=document.createElement('div');box.className='result show';f.append(box)}
+    box.textContent=notes[0]+'。若出現 Not Found，可改用下方連結。';
+    box.append(document.createElement('br'));
+    for(const [url,label] of [[google,'Google 搜尋 FB'+(start?'（含日期）':'')],[fb,kw?'Facebook 一般搜尋（僅關鍵字）':'開啟帳號']]){
+      if(!kw&&url===google)continue;
+      const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noreferrer';a.textContent=label;box.append(a)
+    }
+    window.open(start&&mode!=='fb'?google:fb,'_blank','noopener,noreferrer')
+  }
+  function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+  document.querySelectorAll('.search-block').forEach(form=>form.addEventListener('submit',e=>{e.preventDefault();const data=new FormData(form),kind=form.dataset.kind,kw=(form.querySelector('.keyword')?.value||'').trim();let note='';if(kind==='day')note='日期：'+data.get('date');if(kind==='month')note='月份：'+data.get('month');if(kind==='year')note='年份：'+data.get('year');if(kind==='range'){const from=data.get('from'),until=data.get('until');if(from>until){alert('起始日期不可晚於結束日期。');return}note='日期區間：'+from+' 至 '+until}if(kind==='location')note='地點 ID：'+data.get('location').trim();if(kind==='account')note=(data.get('relation')==='from'?'發文帳號 ID：':'關聯帳號 ID：')+data.get('accountUid').trim();showSearch(kw,[note],form,e.submitter?.value) }));
+  document.querySelector('#idForm').addEventListener('submit',e=>{e.preventDefault();const raw=document.querySelector('#profileUrl').value.trim(),manual=document.querySelector('#uid').value.trim();let id=manual;try{const u=new URL(raw);id=id||u.searchParams.get('id')||''}catch{}const box=document.querySelector('#idResult');if(id){document.querySelector('#uid').value=id;box.innerHTML='取得的 ID：<strong>'+escapeHtml(id)+'</strong><br>請確認它是目標帳號或地點的正確 ID，再貼到下方搜尋欄位。'}else if(raw){window.open(raw,'_blank','noopener');box.innerHTML='已開啟網址。一般 Facebook 個人檔案網址無法由靜態網站直接解析成 ID；請在 Facebook 頁面確認 ID 後填入欄位。'}else{box.innerHTML='請輸入 Facebook 網址或 ID。'}box.classList.add('show')});
+</script>
+</body>
+</html>
