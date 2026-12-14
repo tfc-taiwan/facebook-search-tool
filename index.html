@@ -42,13 +42,14 @@
   for(const f of document.querySelectorAll('.search-block')){
     const dateMode=['month','year','day','range'].includes(f.dataset.kind);
     const btn=f.querySelector('button');
-    btn.textContent=dateMode?'Google 搜尋 FB':'Facebook 一般搜尋';
+    btn.textContent=dateMode?'Google 搜尋':'Facebook 一般搜尋';
+    if(dateMode)btn.style.background='#687386';
     if(dateMode){
       const alt=btn.cloneNode(true);
-      alt.textContent='Facebook 日期搜尋（實驗）';
+      alt.textContent='Facebook 搜尋';
       alt.value='fb';
-      alt.style.background='#465570';
-      btn.after(alt)
+      alt.style.background='#2563eb';
+      btn.before(alt)
     }
   }
   function showSearch(kw,notes,f,mode){
@@ -78,7 +79,7 @@
     if(!box){box=document.createElement('div');box.className='result show';f.append(box)}
     box.textContent=notes[0]+'。Facebook 連結已帶入日期參數，但可能忽略篩選，請核對發文日。Google 使用其判定的網頁日期。';
     box.append(document.createElement('br'));
-    for(const [url,label] of [[google,'Google 搜尋 FB'+(start?'（含日期）':'')],[fb,start?'Facebook 日期搜尋（實驗）':kw?'Facebook 一般搜尋（僅關鍵字）':'開啟帳號']]){
+    for(const [url,label] of [[google,'Google 搜尋'],[fb,start?'Facebook 搜尋':kw?'Facebook 一般搜尋（僅關鍵字）':'開啟帳號']]){
       if(!kw&&url===google)continue;
       const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noreferrer';a.textContent=label;box.append(a)
     }
